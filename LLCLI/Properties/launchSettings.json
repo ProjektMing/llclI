@@ -1,0 +1,22 @@
+{
+  "profiles": {
+    "LLCLI": {
+      "commandName": "Project"
+    },
+    "--version": {
+      "commandName": "Project",
+      "commandLineArgs": "-V",
+      "hotReloadEnabled": false
+    },
+    "--verbose": {
+      "commandName": "Project",
+      "commandLineArgs": "-v",
+      "hotReloadEnabled": false
+    },
+    "Unexcepted Arguments": {
+      "commandName": "Project",
+      "commandLineArgs": "-Random-ANYTHING-whatEver",
+      "hotReloadEnabled": false
+    }
+  }
+}

@@ -1,0 +1,47 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<VersionPrefix>0.0.0</VersionPrefix>
+		<VersionSuffix>alpha</VersionSuffix>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PublishAot>true</PublishAot>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<AssemblyName>llcli</AssemblyName>
+	</PropertyGroup>
+
+	<!-- 单文件发布配置 -->
+	<PropertyGroup Condition="'$(Configuration)' == 'SingleFile'">
+		<PublishSingleFile>true</PublishSingleFile>
+		<SelfContained>true</SelfContained>
+		<PublishTrimmed>true</PublishTrimmed>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+	</PropertyGroup>
+
+	<!-- 默认配置 -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<PublishSingleFile>false</PublishSingleFile>
+		<SelfContained>false</SelfContained>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="DotNetCampus.CommandLine" Version="4.1.0" />
+		<PackageReference Include="Serilog" Version="4.3.1-dev-02387" />
+		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Update="Assets\BuiltIn.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>BuiltIn.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Update="Assets\BuiltIn.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>BuiltIn.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+	</ItemGroup>
+
+</Project>
